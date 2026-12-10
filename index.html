@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Forges Love - The Mirror</title>
+<meta property="og:title" content="Life Forges Love - the mirror">
+<meta property="og:description" content="Pick one word for how you see yourself. Seven questions later, see what the week says.">
+<meta property="og:image" content="https://amplifier-participating-billing-moon.trycloudflare.com/assets/lfl-og.png?v=2">
+<meta property="og:url" content="https://amplifier-participating-billing-moon.trycloudflare.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  :root{--bg:#0f1216;--panel:#151b23;--ink:#eef3f9;--muted:#9fb0c3;--line:#243140;--accent:#8fb8dd;--soft:#c9a86a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+  header{display:flex;align-items:center;gap:18px;padding:16px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header a{color:var(--accent);text-decoration:none;font-size:14px}
+  h1{font-size:19px;margin:0;font-weight:600}
+  main{max-width:760px;margin:0 auto;padding:34px 26px 80px}
+  .kicker{color:var(--soft);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+  h2{font-size:26px;line-height:1.3;margin:0 0 10px;font-weight:600}
+  p.lead{color:var(--muted);margin:0 0 26px;max-width:58ch}
+  .q{border-top:1px solid var(--line);padding:22px 0}
+  .q legend,.q p.ask{font-size:17px;margin:0 0 12px;font-weight:600}
+  .opts{display:grid;gap:9px}
+  .opt{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);
+       border-radius:10px;padding:12px 14px;cursor:pointer}
+  .opt:hover{border-color:#3a4d63}
+  .opt input{margin-top:4px;accent-color:var(--accent)}
+  .opt span{font-size:15.5px;color:#dbe6f2}
+  .actions{display:flex;gap:12px;align-items:center;margin-top:26px;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel);
+         color:var(--ink);padding:11px 18px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#0c1117;font-weight:700}
+  button.quiet{color:var(--muted)}
+  button:disabled{opacity:.5;cursor:default}
+  .hint{color:var(--muted);font-size:13px;margin-top:14px}
+  .result{display:none;border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--panel);margin-top:10px}
+  .word{font:700 44px/1.1 "Segoe UI",system-ui,sans-serif;letter-spacing:.02em;color:var(--soft);margin:4px 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .result h3{font-size:19px;margin:0 0 8px}
+  .result p{color:#d6e1ee;margin:0 0 12px}
+  .receipts{list-style:none;padding:0;margin:16px 0;border-top:1px solid var(--line)}
+  .receipts li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
+  .felt{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .felt button{font-size:14px;padding:9px 14px}
+  .after{display:none;margin-top:16px;color:var(--muted);font-size:14px}
+  .safety{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:34px;padding-top:16px}
+.share{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.share-row a{color:var(--accent);font-size:14px;text-decoration:none;padding:8px 2px}
+.share-row a:hover{text-decoration:underline}
+.pick{margin:0 0 26px}
+.pick h2{font-size:20px;margin:6px 0 8px}
+.pick-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pick-row button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.pick-row button.on{border-color:var(--accent);background:rgba(57,194,255,.12);color:#fff}
+.gap{color:#fff;font-size:15px;margin:10px 0 0}
+.words{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6}
+.words b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  
+  <a href="/life-forges-love-videos.html">Four films</a>
+  <h1>The Mirror</h1>
+</header>
+<main>
+  <p class="kicker">Life Forges Love</p>
+  <h2>Seven questions. One word for how life is landing on you today.</h2>
+  <p class="lead">Not a personality type, not a diagnosis. A temporary state, named so you can see it.
+  Nothing is sent, nothing is stored, and no answer is scored as good or bad.</p>
+
+  <section class="pick" id="pick">
+  <p class="kicker">Before you start</p>
+  <h2>How do you see yourself this week?</h2>
+  <p class="sub">Do we know who we are? You may feel one way and the mirror answer another. That gap is the point — the word is a snapshot, not a verdict.</p>
+  <p class="sub">Try it in the morning, then again at night. If the word changes, that is information too.</p>
+  <div class="pick-row" id="pick-row">
+    <button type="button" data-pick="Fine">Fine</button>
+    <button type="button" data-pick="Managing">Managing</button>
+    <button type="button" data-pick="Guarded">Guarded</button>
+    <button type="button" data-pick="Invisible">Invisible</button>
+    <button type="button" data-pick="Climbing">Climbing</button>
+    <button type="button" data-pick="Seen">Seen</button>
+    <button type="button" data-pick="Steady">Steady</button>
+  </div>
+</section>
+
+<form id="mirror">
+    <div id="questions"></div>
+    <div class="actions">
+      <button class="primary" id="reveal" type="submit" disabled>Show my word</button>
+      <button class="quiet" type="reset" id="reset">Start again</button>
+    </div>
+    <p class="hint" id="progress">0 of 7 answered</p>
+  </form>
+
+  <section class="result" id="result" aria-live="polite">
+    <p class="kicker">Today you are</p>
+    <p class="word" id="word">HERE</p>
+    <p class="sub" id="also">Also present: -</p>
+    <p class="gap" id="gap"></p>
+    <p class="sub" id="return">Come back tonight or tomorrow morning. A different word is not a contradiction; it is a different day.</p>
+    <h3 id="headline"></h3>
+    <p id="body"></p>
+    <p id="next"></p>
+    <p class="sub" id="because">You got this word because:</p>
+    <ul class="receipts" id="receipts"></ul>
+    <h3>Does this feel true?</h3>
+    <div class="felt">
+      <button type="button" data-felt="yes">Yes, that is me today</button>
+      <button type="button" data-felt="partly">Partly</button>
+      <button type="button" data-felt="no">No, not really</button>
+    </div>
+    <p class="after" id="after"></p>
+    <div class="share" id="share">
+      <p class="sub">Send it to someone who needs a mirror today.</p>
+      <div class="share-row">
+        <button type="button" class="primary" id="share-native">Share</button>
+        <button type="button" class="quiet" id="share-copy">Copy link</button>
+        <a id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="share-fb" target="_blank" rel="noopener">Facebook</a>
+        <a id="share-x" target="_blank" rel="noopener">X</a>
+        <a id="share-ig" href="#">Instagram</a>
+        <a id="share-mail">Email</a>
+      </div>
+      <p class="after" id="share-status"></p>
+    </div>
+    <div class="actions">
+      <button class="primary" type="button" id="keep">Keep this word</button>
+      <button class="quiet" type="button" id="again">Answer again</button>
+      <div id="words" class="words"></div>
+      <a href="/life-forges-love-videos.html" style="color:var(--accent);font-size:14px">Watch the four films</a>
+    </div>
+  </section>
+
+  <p class="safety">Safe Heaven: no diagnosis as identity, no flattery, no fear, private by default.
+  Your answers stay in this browser tab and are gone when you close it. If you tap Keep this word, that word and its date stay in this browser only.</p>
+</main>
+
+<script>
+"use strict";
+const QUESTIONS = [
+  { ask: "In the last seven days, what did you do when you woke up?", options: [
+    { text: "Ran through what has to get done", w: { GUARDED: 2 } },
+    { text: "Wished I could stay under the covers", w: { INVISIBLE: 2 } },
+    { text: "Got up and started before I was ready", w: { CLIMBING: 2 } },
+    { text: "Lay there a few minutes, then got up", w: { STEADY: 2 } } ] },
+  { ask: "When the phone rang and you did not want to talk, what did you do?", options: [
+    { text: "Answered and kept it short", w: { GUARDED: 2, SEEN: 1 } },
+    { text: "Let it ring and texted later", w: { INVISIBLE: 2 } },
+    { text: "Silenced it and forgot", w: { INVISIBLE: 2 } },
+    { text: "Answered properly", w: { SEEN: 2 } } ] },
+  { ask: "Someone asked how you were. What did you actually say?", options: [
+    { text: "Fine, and changed the subject", w: { GUARDED: 2 } },
+    { text: "A short true answer", w: { SEEN: 2 } },
+    { text: "A joke", w: { GUARDED: 2 } },
+    { text: "The truth, and asked them back", w: { SEEN: 2, STEADY: 1 } } ] },
+  { ask: "Someone did something kind for you. What did you feel first?", options: [
+    { text: "That I owed them", w: { GUARDED: 2 } },
+    { text: "That I wanted to disappear", w: { INVISIBLE: 2 } },
+    { text: "That I could let it in", w: { SEEN: 2 } },
+    { text: "That I wondered what they wanted", w: { GUARDED: 1, INVISIBLE: 1 } } ] },
+  { ask: "What did you do with an hour that was yours this week?", options: [
+    { text: "Filled it with something useful", w: { GUARDED: 2 } },
+    { text: "Kept it quiet and out of sight", w: { INVISIBLE: 2 } },
+    { text: "Started something I had been putting off", w: { CLIMBING: 2 } },
+    { text: "Let it be an hour", w: { STEADY: 2 } } ] },
+  { ask: "What did you most want from other people this week?", options: [
+    { text: "To not be asked anything", w: { INVISIBLE: 2 } },
+    { text: "To be met without being managed", w: { SEEN: 2 } },
+    { text: "To be backed", w: { CLIMBING: 2 } },
+    { text: "To be left free and still cared for", w: { STEADY: 2, SEEN: 1 } } ] },
+  { ask: "Tonight, what would actually help?", options: [
+    { text: "Put the guard down for an hour", w: { GUARDED: 2 } },
+    { text: "Be alone with no demands on me", w: { INVISIBLE: 2 } },
+    { text: "One honest conversation", w: { SEEN: 2 } },
+    { text: "Do one small thing that is mine", w: { CLIMBING: 2 } },
+    { text: "Nothing, I am alright", w: { STEADY: 2 } } ] }
+];
+
+const WORDS = {
+  GUARDED: { headline: "You are standing guard.", body: "Something in you is braced, and it has good reasons. Being on guard is what the week asked of you, not who you are.", next: "Name the one thing you are protecting, and give it ten minutes where it does not have to be defended." },
+  INVISIBLE: { headline: "You have kept yourself out of sight.", body: "Staying out of sight is an old and intelligent move. It kept you from being hurt. It also keeps you from being met.", next: "Tell one safe person one true sentence about your week. Nothing bigger than that." },
+  CLIMBING: { headline: "Something in you is moving.", body: "There is forward motion, and it is not tidy. It does not require certainty, only that you stop pretending you are not changing.", next: "Finish one small thing today. Not five. One." },
+  SEEN: { headline: "You are letting yourself be known.", body: "You answered honestly and let someone close enough to see you. That is not neediness; it is what makes love possible.", next: "Say the sentence you were about to edit out." },
+  STEADY: { headline: "You are here, and that is enough this week.", body: "Not numb, not performing. Present. This is the state everything else is trying to get back to, and you are already in it.", next: "Notice one thing that is already good, and leave it alone." }
+};
+
+const state = { answers: {} };
+const box = document.getElementById("questions");
+const progress = document.getElementById("progress");
+const reveal = document.getElementById("reveal");
+
+QUESTIONS.forEach((q, qi) => {
+  const wrap = document.createElement("fieldset");
+  wrap.className = "q";
+  wrap.innerHTML = `<p class="ask">${qi + 1}. ${q.ask}</p><div class="opts"></div>`;
+  const opts = wrap.querySelector(".opts");
+  q.options.forEach((opt, oi) => {
+    const label = document.createElement("label");
+    label.className = "opt";
+    label.innerHTML = `<input type="radio" name="q${qi}" value="${oi}"><span>${opt.text}</span>`;
+    label.querySelector("input").addEventListener("change", () => {
+      state.answers[qi] = oi;
+      const done = Object.keys(state.answers).length;
+      progress.textContent = `${done} of 7 answered`;
+      reveal.disabled = done < 7;
+    });
+    opts.append(label);
+  });
+  box.append(wrap);
+});
+
+const pickRow = document.getElementById("pick-row");
+if (pickRow) {
+  pickRow.addEventListener("click", event => {
+    const button = event.target.closest("button[data-pick]");
+    if (!button) return;
+    state.pick = button.dataset.pick;
+    Array.from(pickRow.querySelectorAll("button")).forEach(b => b.classList.toggle("on", b === button));
+  });
+}
+
+function tally() {
+  const scores = { GUARDED: 0, INVISIBLE: 0, CLIMBING: 0, SEEN: 0, STEADY: 0 };
+  const receipts = [];
+  Object.entries(state.answers).forEach(([qi, oi]) => {
+    const option = QUESTIONS[qi].options[oi];
+    Object.entries(option.w).forEach(([word, points]) => { scores[word] += points; });
+    if (option.w[Object.keys(option.w)[0]]) receipts.push(option.text);
+  });
+  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  return { word: ranked[0][0], second: ranked[1][0], ranked, receipts };
+}
+
+
+
+function keepWord(word, pick) {
+  try {
+    const key = "lfl.words";
+    const list = JSON.parse(localStorage.getItem(key) || "[]");
+    list.push({ w: word, p: pick || "", t: Date.now() });
+    localStorage.setItem(key, JSON.stringify(list.slice(-30)));
+    renderWords();
+  } catch (e) {}
+}
+function renderWords() {
+  const box = document.getElementById("words");
+  if (!box) return;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("lfl.words") || "[]"); } catch (e) {}
+  if (!list.length) { box.textContent = ""; return; }
+  const rows = list.slice(-8).reverse().map(function (item) {
+    const d = new Date(item.t);
+    const when = d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    const hour = d.getHours() < 12 ? "morning" : "evening";
+    return when + ", " + hour + " \u2014 <b>" + item.w + "</b>" + (item.p ? " (you picked " + item.p + ")" : "");
+  });
+  box.innerHTML = "Your words:<br>" + rows.join("<br>");
+}
+
+function wireShare(word) {
+  const url = location.href.split("#")[0];
+  const text = (state.pick ? `I picked "${state.pick}". The mirror said "${word}".` : `I got "${word}" on this 90-second mirror.`) + ` Try it: ${url}`;
+  const status = document.getElementById("share-status");
+  const native = document.getElementById("share-native");
+  const copy = document.getElementById("share-copy");
+  const wa = document.getElementById("share-wa");
+  const mail = document.getElementById("share-mail");
+  wa.href = "https://wa.me/?text=" + encodeURIComponent(text);
+  wa.addEventListener("click", () => nxCount("share-whatsapp"));
+  const fb = document.getElementById("share-fb");
+  const x = document.getElementById("share-x");
+  const ig = document.getElementById("share-ig");
+  if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url) + "&quote=" + encodeURIComponent(text);
+  if (x) x.href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+  if (fb) fb.addEventListener("click", () => nxCount("share-facebook"));
+  if (x) x.addEventListener("click", () => nxCount("share-x"));
+  if (ig) ig.addEventListener("click", () => nxCount("share-instagram"));
+  if (mail) mail.addEventListener("click", () => nxCount("share-email"));
+  if (ig) ig.onclick = async (event) => {
+    event.preventDefault();
+    if (navigator.share) {
+      try { await navigator.share({ title: "Life Forges Love", text, url }); status.textContent = "Choose Instagram in the share sheet."; }
+      catch (e) { status.textContent = ""; }
+    } else {
+      status.textContent = "Instagram has no web share. On your phone, tap Share and choose Instagram.";
+    }
+  };
+  mail.href = "mailto:?subject=" + encodeURIComponent("A 90-second mirror") + "&body=" + encodeURIComponent(text);
+  native.onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: "Life Forges Love", text, url }); status.textContent = "Shared."; }
+      catch (e) { status.textContent = ""; }
+    } else {
+      try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it to a friend."; nxCount("copy-link"); }
+      catch (e) { status.textContent = "Copy this: " + url; }
+    }
+  };
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it to a friend."; nxCount("copy-link"); }
+    catch (e) { status.textContent = url; }
+  };
+}
+
+function show() {
+  const { word, second, ranked, receipts } = tally();
+  const copy = WORDS[word];
+  document.getElementById("word").textContent = word;
+  wireShare(word);
+  nxCount('result');
+  document.getElementById("also").textContent = `Also present: ${second.toLowerCase()} (${ranked[1][1]} points)`;
+  const gap = document.getElementById("gap");
+  if (gap) {
+    if (state.pick) {
+      const same = state.pick.toLowerCase() === word.toLowerCase();
+      gap.textContent = same
+        ? `You picked ${state.pick}. The week says ${word}. You already knew.`
+        : `You picked ${state.pick}. The week says ${word}. That gap is the point.`;
+    } else {
+      gap.textContent = "";
+    }
+  }
+  document.getElementById("headline").textContent = copy.headline;
+  document.getElementById("body").textContent = copy.body;
+  document.getElementById("next").textContent = copy.next;
+  const list = document.getElementById("receipts");
+  list.replaceChildren();
+  const strong = receipts.slice(0, 4);
+  strong.forEach(text => {
+    const li = document.createElement("li");
+    li.textContent = text.charAt(0).toLowerCase() + text.slice(1);
+    list.append(li);
+  });
+  document.getElementById("mirror").style.display = "none";
+  const result = document.getElementById("result");
+  result.style.display = "block";
+  result.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+const keepButton = document.getElementById("keep");
+if (keepButton) keepButton.onclick = function () { keepWord(document.getElementById("word").textContent, state.pick); keepButton.textContent = "Kept"; };
+renderWords();
+
+document.getElementById("mirror").addEventListener("submit", event => {
+  event.preventDefault();
+  if (Object.keys(state.answers).length < 7) return;
+  show();
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  state.answers = {};
+  progress.textContent = "0 of 7 answered";
+  reveal.disabled = true;
+});
+
+document.getElementById("again").addEventListener("click", () => {
+  state.answers = {};
+  document.getElementById("result").style.display = "none";
+  document.getElementById("mirror").style.display = "block";
+  document.querySelectorAll("input[type=radio]").forEach(i => { i.checked = false; });
+  progress.textContent = "0 of 7 answered";
+  reveal.disabled = true;
+  document.getElementById("after").style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.querySelectorAll("[data-felt]").forEach(button => {
+  button.addEventListener("click", () => {
+    const after = document.getElementById("after");
+    const answer = button.dataset.felt;
+    after.style.display = "block";
+    if (answer === "yes") after.textContent = "Then keep the word for today. You do not have to fix it, only see it.";
+    else if (answer === "partly") after.textContent = "Partly is honest. Which line was closest, and which one missed?";
+    else after.textContent = "Then the word is wrong, and that matters more than a neat result. Answer again when you have a quiet minute; the second answer is often truer.";
+  });
+});
+</script>
+
+<script>
+  window.goatcounter = window.goatcounter || {};
+  (function () {
+    var ref = new URLSearchParams(location.search).get("ref");
+    if (ref) window.goatcounter.path = "/mirror?ref=" + encodeURIComponent(ref);
+  })();
+  function nxCount(path) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, event: true, title: path }); } catch (e) {}
+  }
+</script>
+<script data-goatcounter="https://lflmirror.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
